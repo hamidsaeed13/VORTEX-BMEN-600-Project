@@ -185,6 +185,7 @@ change the locked outcome definition or any published headline number.
 
 - [Literature evidence and source notes](literature/README.md)
 - [Draft writing](writing/drafts/)
+- [Final paper LaTeX source](writing/submission/latex/)
 - [Presentations](writing/presentations/)
 - [Project plan](docs/planning/PROJECT_PLAN.md)
 - [Checklist audit and teammate contributions](docs/planning/CHECKLIST_AUDIT.md)
@@ -332,6 +333,7 @@ Known Uncertainties), not as an interchangeable primary outcome.
 ├── results/             # baseline, cohort, weighted calibration, research extension
 ├── literature/          # papers, evidence matrix and search log
 ├── writing/             # drafts, presentations and final submission materials
+│                        #   (writing/submission/latex/ — final paper LaTeX source)
 └── docs/                # planning, methods, findings, verification and course materials
 ```
 
