@@ -1,0 +1,261 @@
+% !TeX program = pdflatex
+% To use original graphical abstract, add graphical_abstract.png to this folder.
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[letterpaper,top=0.74in,bottom=0.76in,left=0.72in,right=0.72in,columnsep=0.26in]{geometry}
+\usepackage{graphicx}
+\graphicspath{{./}{figures/}}
+\usepackage{booktabs,tabularx,array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\captionsetup[figure]{skip=5pt}
+\captionsetup[table]{skip=7pt,position=top}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{dblfloatfix}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[unicode=true,hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{etoolbox}
+\usepackage{chngcntr}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\tolerance=1800
+\hbadness=3500
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 1pt}{5pt plus 1pt minus 1pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{4pt plus 1pt minus 1pt}
+\pagestyle{plain}
+
+% Inline graphical abstract works out of the box. When the supplied image
+% graphical_abstract.png becomes available it is used instead.
+\newcommand{\GraphicalAbstract}{%
+\IfFileExists{graphical_abstract.png}{%
+  \includegraphics[width=0.87\linewidth,keepaspectratio]{graphical_abstract.png}%
+}{%
+\begin{tikzpicture}[font=\sffamily,>=Latex,scale=0.89,transform shape]
+\tikzset{ga/.style={draw=black!55,rounded corners=2pt,fill=black!3,minimum height=0.97cm,align=center,inner xsep=7pt}}
+\node[ga,text width=3.35cm] (a) at (0,0) {\textbf{NHANES 2021--2023}\\4,612 adults; 106 positive};
+\node[ga,text width=3.45cm] (b) at (4.2,0) {\textbf{Demographics + BMI}\\AUROC 0.815};
+\node[ga,text width=3.5cm] (c) at (8.55,0) {\textbf{+ Nine CBC measures}\\AUROC 0.835};
+\draw[->,thick,black!60] (a.east)--(b.west);
+\draw[->,thick,black!60] (b.east)--(c.west);
+\node[align=center, font=\sffamily\footnotesize] at (6.4,-1.03) {Paired AUROC gain: 0.019 (95\% bootstrap interval: $-0.034$ to $0.062$)\\Limited, uncertain incremental value at matched testing burden};
+\end{tikzpicture}%
+}}
+\begin{document}
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\vspace*{-10pt}
+\begin{center}
+{\bfseries\fontsize{16.5}{19.5}\selectfont
+Routine blood counts add little to demographics and BMI for identifying diabetes-range HbA1c in U.S. adults without diagnosed diabetes
+\par}
+\vspace{10pt}
+{\normalsize\bfseries Hamid Saeed\textsuperscript{1}, Setayesh Afshar\textsuperscript{1}, Jacob Kraft\textsuperscript{1}, Emmanuella Osifo\textsuperscript{1}, Ahenkan Yeboah\textsuperscript{1}\par}
+\vspace{5pt}
+{\small \textsuperscript{1}Department of Biomedical Engineering, University of Calgary, Calgary, Alberta, Canada\par}
+\vspace{11pt}
+\end{center}
+\begin{minipage}{0.96\textwidth}
+\noindent{\bfseries Abstract}\par\vspace{5pt}
+{\small\noindent
+Many adults with diabetes remain undiagnosed, yet a complete blood count (CBC) obtained during routine care may contain information relevant to diabetes screening. We asked whether nine CBC measures improve identification of diabetes-range glycated hemoglobin (HbA1c $\geq$6.5\%) beyond demographics and body mass index (BMI) in adults without a reported diabetes diagnosis. The primary cohort comprised 4,612 adults aged 20 years or older from the 2021--2023 National Health and Nutrition Examination Survey (NHANES), of whom 106 had diabetes-range HbA1c. We compared three nested survey-weighted logistic regression models using five-fold cross-validation grouped by survey cluster. Discrimination was measured by the area under the receiver operating characteristic curve (AUROC; 0.5 = chance, 1.0 = perfect ranking). Adding BMI to demographics increased AUROC from 0.717 to 0.815, and adding CBC increased it to 0.835, a paired gain of 0.019 (95\% bootstrap interval, $-$0.034 to 0.062). At thresholds targeting 95\% sensitivity, the model with CBC missed two of 106 positive results, compared with four without it; when both models referred the same 50\% of the weighted population, weighted sensitivity was slightly lower with CBC (94.3\% versus 95.4\%). Applied without refitting to a 2017--2018 cycle (3,943 adults, 132 positive results) CBC increased AUROC by 0.034 (95\% conditional interval, $-$0.003 to 0.070), but slightly increased probability error (Brier score). A CBC therefore added a small, uncertain gain beyond BMI that did not consistently reduce missed cases. The limited number of positive results, a single HbA1c measurement, and feature selection within the primary cohort limit these conclusions.
+\par}
+\vspace{10pt}
+\begin{center}\GraphicalAbstract\end{center}
+\end{minipage}
+\vspace{14pt}
+\end{@twocolumnfalse}
+}]
+\section{Introduction}
+Diabetes can remain unrecognised until symptoms or complications prompt evaluation. In data collected between 2021 and 2023 by the National Health and Nutrition Examination Survey (NHANES), an estimated 4.5\% of U.S. adults aged 20 years or older had diabetes-range fasting glucose or glycated hemoglobin (HbA1c) without a reported diagnosis \cite{ref1}. A delayed diagnosis can lead to further health complications and timely treatment can help prevent premature death \cite{ref2}. Traditionally, screening recommendations use established risk factors to identify adults who should be tested \cite{ref3}. HbA1c, the share of hemoglobin carrying bound glucose, reflects average glycemia over roughly the preceding 2--3 months and does not require fasting \cite{ref3}. A result of 6.5\% or higher meets a laboratory criterion for diabetes, with confirmation generally required from a second abnormal test in the absence of unequivocal hyperglycemia (a random plasma glucose of 200 mg/dL or higher with classic symptoms). For primary care clinicians reviewing routine blood work, an existing laboratory result like a complete blood count (CBC) could offer an additional opportunity to identify patients who would benefit from HbA1c testing and potentially, to defer testing in those at low risk. Age and body mass index (BMI) already inform whom clinicians screen \cite{ref1}, \cite{ref3}. For example, the U.S. Preventive Services Task Force recommends screening asymptomatic, nonpregnant adults aged 35--70 years who are overweight or obese \cite{ref4}. In a comparison of laboratory test volumes across five countries, the CBC ranked among the most frequently ordered tests \cite{ref5}; therefore, a CBC may already be available from an unrelated investigation. Using a CBC already on file would make it possible to generate a risk score without drawing blood for an additional predictor. The clinical value of that score would depend on whether it adds information to what is already known when screening is considered. However, a comparison with demographics alone could overstate the practical benefit of bringing CBC into a model because a clinician may already have access to BMI. The relevant question is therefore not whether a CBC predicts HbA1c but whether it adds information beyond BMI.
+
+Several components of the CBC have plausible, although distinct, relationships with HbA1c. In a meta-analysis of cross-sectional and prospective studies, Gkrania-Klotsas et al. found that the relative risk of type 2 diabetes was 1.61 for adults in the highest versus the lowest third of white blood cell (WBC) count \cite{ref6}. Additionally, in the Insulin Resistance Atherosclerosis Study (IRAS), adjustment for established risk factors weakened the associations for total white-cell and neutrophil counts, but lymphocyte count remained associated with incident diabetes \cite{ref7}. An association with diabetes may therefore contribute little to prediction once age and adiposity are known. Red-cell indices present a separate interpretive problem. HbA1c depends on how long red cells circulate and are exposed to glucose. Iron deficiency, for example, can increase measured HbA1c without a corresponding rise in blood glucose \cite{ref8}. A model that uses CBC to identify elevated HbA1c could therefore reflect both metabolic differences between patients and variation in the relationship between glycemia and HbA1c.
+
+Guo et al. examined whether routine blood counts could identify elevated HbA1c among adults attending health examinations in Shenzhen. They combined CBC indices and inflammatory ratios with age, sex, and BMI. In a later examination cohort, their best-performing model achieved an area under the receiver operating characteristic curve (AUROC; 0.5 indicates chance and 1.0 perfect discrimination) of 0.791 for HbA1c $\geq$5.7\% \cite{ref9}. This threshold includes the prediabetes range and therefore identifies a broader group than HbA1c $\geq$6.5\%. Additionally, Liu et al. examined undiagnosed diabetes in NHANES using non-laboratory predictors. Their model achieved a test AUROC of 0.909 when an elevated HbA1c, fasting glucose, or two-hour glucose could qualify a participant as positive. Age, waist circumference, and BMI were among its most influential predictors \cite{ref10}. Taken together, these studies show why a model's overall performance is insufficient to judge the value of the blood count itself. Judging that value requires a direct comparison in which the participants, glycemic outcome, and baseline risk factors are held constant.
+
+We asked whether nine CBC measures improved identification of HbA1c $\geq$6.5\% among adults without a reported diabetes diagnosis when demographics and BMI were already known. This study makes three contributions: (i) a paired comparison of models with and without CBC in the same participants and survey-cluster folds, isolating the blood count's added value beyond BMI; (ii) an accounting of missed positive results at matched follow-up-testing burden, rather than discrimination alone; and (iii) checks of whether the signal persists in an earlier NHANES cycle and whether it reflects red-cell effects on the HbA1c measurement rather than glycemia.
+
+
+\section{Dataset and Methods}
+
+\subsection{Data source and study population}
+This study used public-use data from NHANES, administered by the Centers for Disease Control and Prevention's National Center for Health Statistics (CDC/NCHS). The primary analysis used the August 2021--August 2023 NHANES cycle (public release September 2024). NHANES is a cross-sectional survey that uses a complex, multistage probability sample to represent the U.S. civilian, noninstitutionalized population \cite{ref11}, \cite{ref12}. A nonoverlapping NHANES 2017--2018 cycle was used to assess temporal transportability \cite{ref13}.
+
+The demographic (DEMO\_L), complete blood count (CBC\_L), glycohemoglobin (GHB\_L), diabetes questionnaire (DIQ\_L), body-measures (BMX\_L), and fasting-glucose (GLU\_L) components were linked through the unique participant identifier SEQN \cite{ref14,ref15,ref16,ref17,ref18,ref19}. Corresponding components from 2017--2018 (DEMO\_J, CBC\_J, GHB\_J, DIQ\_J, BMX\_J, GLU\_J) were harmonized using the same variables and measurement units. One independent case represented one NHANES participant. Uniqueness checks and validated one-to-one merges confirmed that each participant contributed only one record per cycle and that participants did not overlap between cycles.
+
+Of 11,933 interviewed participants, 6,750 attended the standardized examination and had a positive phlebotomy (blood-draw) weight \cite{ref11}, \cite{ref14}. The primary cohort was restricted to these adults aged 20 years or older, with an observed HbA1c result, and complete measurements for the selected CBC predictors. Participants were required to explicitly report no previous diabetes diagnosis; those reporting diagnosed or borderline diabetes, or an uncertain or missing diagnosis status, were excluded. Refusal and "do not know" responses were treated as missing. Missing values for these eligibility variables were never filled in with an estimate; participants lacking them were excluded, as were those reporting current insulin or diabetes-pill use or a recorded pregnancy. Because public pregnancy status covers only females aged 20--44, these females required a confirmed nonpregnant result \cite{ref14}. Skipped or missing medication responses were retained but not treated as confirmed non-use, because NHANES asks these questions mainly of respondents reporting a diagnosis \cite{ref18}. These criteria produced a primary cohort of 4,612 participants, including 106 with diabetes-range HbA1c. The harmonized 2017--2018 cohort contained 3,943 participants, 132 with diabetes-range HbA1c. Cohort derivation is shown in Figure~\ref{fig:cohort}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{figure1_googledoc.png}
+\caption{(A) Derivation of the primary (2021--2023) and transportability (2017--2018) cohorts; counts are unweighted. (B) Analysis pipeline: three nested logistic models were compared in the same participants and survey-cluster folds, and models, calibrators and thresholds fitted in 2021--2023 were applied unchanged to 2017--2018. PSU, primary sampling unit; AP, average precision.}
+\label{fig:cohort}
+\end{figure*}
+
+\subsection{Outcome and Predictors}
+The primary outcome was diabetes-range HbA1c, defined as HbA1c $\geq$6.5\% \cite{ref20}. HbA1c is a separate assay, not derived from the CBC. The outcome therefore represented a single diabetes-range laboratory result rather than a confirmed clinical diagnosis. HbA1c $\geq$5.7\%, the lower bound of the prediabetes range, was examined as a secondary dysglycemia threshold. Fasting plasma glucose $\geq$126 mg/dL was evaluated separately among participants with an observed fasting-glucose result and a positive fasting-subsample weight \cite{ref17}, \cite{ref20}. The demographic predictor block included age, recorded sex, race and ethnicity, and adult educational attainment. BMI was evaluated as a separate predictor block. The final CBC block contained nine measurements: red blood cell count, hemoglobin, hematocrit, mean corpuscular volume (MCV, average red-cell size), white blood cell count, platelet count, and lymphocyte, monocyte, and eosinophil percentages.
+
+
+\subsection{Data Processing}
+The nine CBC predictors were selected through a reduction of an initial 21-variable panel. Redundancy was examined using variance inflation factors (VIFs), L1-regularized (lasso) logistic regression, repeated survey-cluster-grouped evaluations, and individual add-back testing of excluded variables. Hemoglobin and hematocrit were retained for clinical interpretability; residual collinearity among red-cell indices (maximum VIF 144) was handled by L2 regularization, and individual coefficients were not interpreted. Income-to-poverty ratio, part of the demographic block, was removed after showing negligible incremental discrimination. The resulting feature set was used for the final model comparisons. Numerical predictors were median-imputed using values learned exclusively from the applicable training data, and missingness indicators were added when necessary. BMI was missing for 52 participants in the primary cohort. Numerical predictors were standardized after imputation. Recorded sex and race/ethnicity were mode-imputed and one-hot encoded, while education was mode-imputed and ordinally encoded. Imputation, scaling, and categorical encoding were fitted exclusively within the training folds. The final nine CBC predictors were selected from an initial panel of 21 variables using the full 2021--2023 cohort before cross-validation. Although imputation, scaling, and model fitting were performed within training folds, feature selection was not repeated within each fold. Therefore, the reported out-of-fold performance estimates may be optimistically biased, and the bootstrap intervals do not account for uncertainty introduced by feature selection. Furthermore, performance in the 2017--2018 cycle was consulted during feature selection; consequently, this cycle was treated as a temporal transportability assessment rather than fully independent external validation.
+
+
+\subsection{Statistical Analysis}
+The primary analysis compared three regularized logistic-regression models: a demographic model, a demographic-plus-BMI model, and a demographic-plus-BMI-plus-CBC model. All models were evaluated using identical participants and validation folds. The primary comparison was the paired AUROC difference between the demographic-plus-BMI and demographic-plus-BMI-plus-CBC models. Random forest, gradient boosting, adaptive boosting (AdaBoost), radial-basis-function support vector machine, Gaussian naive Bayes, and a logistic-regression--AdaBoost soft-voting ensemble were evaluated as secondary model-family comparisons. Model settings were fixed in the analysis code (L2-regularized (ridge) logistic regression with the liblinear solver and penalty strength C = 1.0 and up to 2000 iterations; random forest with 300 trees; gradient boosting with 200 trees of maximum depth 2; AdaBoost with 200 estimators and a learning rate of 0.5; the soft-voting ensemble averaged the two models' predicted probabilities; random seed 42 throughout).
+
+For the 2021--2023 analysis, the phlebotomy weight WTPH2YR was used for model fitting and evaluation, and SDMVSTRA and SDMVPSU represented the survey strata and masked primary sampling units (PSUs) \cite{ref12}, \cite{ref14,ref15,ref16}. Because the 2017--2018 cycle did not provide a comparable phlebotomy weight, eligibility required a positive examination weight (WTMEC2YR), which was also used for the transportability evaluation \cite{ref13}. Fasting-glucose analyses used WTSAF2YR \cite{ref17}. Primary models used survey weights without artificial class balancing.
+
+Model performance was estimated using nested, survey-cluster-grouped validation. Five outer folds were used for evaluation, and three inner folds were used for model fitting, probability calibration, and threshold selection. Participants in the same PSU were kept within the same fold. Within each outer training set, inner-fold predictions were used to fit a weighted sigmoid calibration model (Platt scaling, which converts scores to probabilities without changing their rank order) and a threshold targeting 95\% weighted sensitivity was selected using the development data. The base model was then refit on the full outer training set, and the refit model, calibrator, and threshold were applied to the held-out outer fold.
+
+The primary measure was survey-weighted out-of-fold AUROC, chosen because triage for follow-up testing depends on ranking people by risk; "out-of-fold" means each participant was scored by a model that never saw them during fitting. AP, Brier score, and log loss were also calculated. Average precision (AP), a summary measure of the precision--recall curve, has a no-skill value equal to the outcome prevalence (approximately 0.02 in this study), making it informative when positive outcomes are rare. The Brier score is the mean squared difference between predicted probability and outcome, and log loss penalizes confident wrong predictions; lower is better for both. At the sensitivity-targeted threshold, sensitivity, specificity, negative predictive value (NPV, the share of unflagged participants who were truly negative), deferred-testing fraction, and the observed number of positive results missed were reported together. A referral was defined as a participant flagged for hypothetical follow-up HbA1c testing. To compare models at equal testing burden, both were also evaluated descriptively at a threshold referring exactly 50\% of the weighted population. Counts (n) are unweighted; prevalence, AUROC, sensitivity and other percentages are survey-weighted unless stated.
+
+Two 95\% intervals are reported. A conditional design-based interval used a delete-one-PSU jackknife on the fixed out-of-fold predictions and thresholds (t distribution, 15 design degrees of freedom); it reflects sampling of survey clusters but not model refitting, and was computed in both cycles. In the primary cohort, a full-refit interval repeated preprocessing, fitting, calibration and threshold selection in 100 stratified PSU bootstrap resamples (percentile method, original fold assignments). Neither interval re-derived the nine-measure feature set, so both understate uncertainty from feature selection; the bootstrap is exploratory given 100 resamples.
+
+Analyses were conducted in Python (3.9.6) using pandas (2.3.3), NumPy (2.0.2), SciPy (1.13.1), scikit-learn (1.6.1), Matplotlib (3.9.4), and joblib (1.5.3). The script scripts/analysis/study\_config.py defines the shared eligibility rule, thresholds and feature blocks; cohort\_analysis.py builds the cohort; feature\_reduction.py selects the nine CBC measures; research\_extension.py fits the nested models, the alternative model families and the sensitivity analyses; final\_holdout\_evaluation.py runs the single-use holdout; secondary\_threshold\_cohort.py repeats the analysis at HbA1c $\geq$5.7\%; and heldout\_permutation\_importance.py runs the block permutation. The README maps each script to its outputs. Models, calibrators and thresholds fitted in 2021--2023 were applied unchanged to the 2017--2018 cycle. Because that cycle was consulted when the reduced feature set was assessed, this was treated as a transportability evaluation, not independent external validation.
+
+
+\subsection{Sensitivity Analyses}
+Robustness analyses repeated the primary comparison after requiring observed BMI (to rule out effects of imputation), excluding low hemoglobin ($<$12 g/dL in females, $<$13 g/dL in males), restricting to ages 20--65 years with and without that exclusion, and separating red-cell from white-cell and platelet predictors. Each CBC block was added separately to demographics and BMI and, in the full model, shuffled within survey clusters (20 repeats) to measure the AUROC lost; HbA1c and fasting-glucose outcomes were compared within the same fasting subsample. Performance was summarized by sex, age, and race/ethnicity, suppressing subgroups with fewer than ten positive results. Because red-cell abnormalities can affect HbA1c independently of glucose, the hemoglobin, red-cell and fasting glucose analyses examined whether part of the CBC signal could reflect measurement-related effects rather than glycemic physiology alone \cite{ref8}, \cite{ref21}. Model families were also compared once in a single survey-cluster-grouped holdout (3,407 development and 1,205 evaluation participants; 29 positive).
+
+
+\subsection{Responsible Use and Representation}
+NHANES protocols were approved by the NCHS Ethics Review Board and participants gave written informed consent \cite{ref11}; this secondary analysis of de-identified public-use data involved no participant contact. The analysis followed the NCHS Data User Agreement, which prohibits attempts to identify participants or link records to identifiable data \cite{ref22}. No restricted variables, which are available only through the NCHS Research Data Center \cite{ref23}, or direct identifiers were used or shared.
+
+NHANES represents the civilian, noninstitutionalized U.S. population rather than hospitalized patients or the clinical settings in which bundled laboratory tests are ordered. Survey and blood-draw nonresponse, complete-laboratory requirement, self-reported diagnosis and medication use, and incomplete pregnancy information may introduce selection or classification bias \cite{ref12}. Race and ethnicity were used as recorded survey categories, not as biological explanations of risk. NHANES contains no clinical ordering decisions or outcomes, so the analysis could not establish the safety of deferring testing.
+
+
+\section{Results}
+Of 11,933 participants interviewed in 2021--2023, 4,612 adults met all eligibility criteria (Figure~\ref{fig:cohort}); 106 (2.3\%; weighted prevalence 1.99\%) had diabetes-range HbA1c. The 2017--2018 transportability cohort contained 3,943 adults with 132 positive results (weighted prevalence 2.06\%). The 45 participants excluded for incomplete laboratory data resembled those included in age (mean 53.9 vs 52.3 years) and sex (57.8\% vs 55.4\% female), and none of the 24 with an HbA1c result was positive.
+
+In the primary cohort, survey-weighted out-of-fold AUROC rose at each step of model building: 0.717 for demographics alone, 0.815 after adding BMI, and 0.835 after adding the nine CBC measures (Table~\ref{tab:primary}). Average precision increased from 0.047 to 0.064 and 0.087 across the three models, respectively, compared with a no-skill baseline of approximately 0.02. The Brier score decreased slightly from 0.0193 to 0.0192 and 0.0190, while log loss decreased from 0.0920 to 0.0863 and 0.0836.
+
+The paired AUROC gain attributable to adding CBC to the demographics-plus-BMI model was 0.019 (Table~\ref{tab:primary}; computed from unrounded estimates, which is why it differs from 0.835 $-$ 0.815). A design-based conditional jackknife gave a 95\% interval of -0.016 to 0.055 for this gain; a bootstrap refitting the full pipeline gave a wider 95\% interval of -0.034 to 0.062. Both intervals include zero.  The paired gain in average precision was 0.023 ($-$0.003 to 0.048).
+
+At thresholds selected in development data to target 95\% weighted sensitivity, the demographics-plus-BMI model missed 4 of the 106 positive results (weighted sensitivity 96.7\%) and would have deferred testing for 39.9\% of the weighted population; the model that also included CBC missed 2 of 106 (97.6\%) and deferred 40.4\%. The CBC model therefore deferred slightly more tests while missing two fewer cases, a difference well within chance for 106 positive results. Because development-selected thresholds do not fix the referral rate, both models were also compared at a common referral burden (Table~\ref{tab:primary}). When both models were set to flag exactly 50\% of the weighted population, weighted sensitivity was 95.4\% without CBC and 94.3\% with CBC, although the unweighted number of missed positive results was lower with CBC (5 versus 6 of 106).
+
+\begin{table*}[!t]
+\centering
+\caption{Discrimination and simulated referral for the three nested models in the primary cohort and, after applying the 2021--2023 models, calibrators and thresholds without refitting, in the 2017--2018 transportability cycle.}
+\label{tab:primary}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{0.98\textwidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.207\textwidth} >{\centering\arraybackslash}p{0.207\textwidth} >{\centering\arraybackslash}p{0.207\textwidth}@{}}
+\toprule
+\textbf{Measure} & \textbf{Demographics} & \textbf{+ BMI} & \textbf{+ BMI + CBC} \\
+\midrule
+\addlinespace[3pt]\multicolumn{4}{@{}l}{\textbf{2021--2023 (n = 4,612; 106 positive)}} \\
+AUROC (95\% CI) & 0.717 (0.669 to 0.765) & 0.815 (0.772 to 0.859) & 0.835 (0.780 to 0.890) \\
+Brier score & 0.0193 & 0.0192 & 0.0190 \\
+Paired CBC gain (95\% CI) & -- & -- & 0.019 (-0.016 to 0.055) \\
+Missed at 95\% target (\% deferred) & 1   (20.1\%) & 4    (39.9\%) & 2    (40.4\%) \\
+Missed at 50\% referral (sensitivity) & 20   (75.1\%) & 6    (95.4\%) & 5 (94.3\%) \\
+\addlinespace[3pt]\multicolumn{4}{@{}l}{\textbf{2017--2018, frozen models (n = 3,943; 132 positive)}} \\
+AUROC (95\% CI) & 0.674 (0.567 to 0.782) & 0.766 (0.678 to 0.854) & 0.799 (0.733 to 0.865) \\
+Brier score & 0.0200 & 0.0199 & 0.0206 \\
+Paired CBC gain (95\% CI) & -- & -- & 0.034 (-0.003 to 0.070) \\
+Missed at 95\% target (\% deferred) & 13    (33.4\%) & 12    (50.2\%) & 5    (44.6\%) \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{0.98\textwidth}\footnotesize\noindent Intervals are conditional delete-one-PSU jackknife intervals; the full-refit bootstrap interval for the 2021--2023 gain was $-$0.034 to 0.062. Missed counts are unweighted (of 106 and 132 positive results); other values are survey-weighted. Higher AUROC and lower Brier score are better.\end{minipage}
+\end{table*}
+In the 2017--2018 transportability cycle, the CBC gain was 0.034 ($-$0.003 to 0.070), but the Brier score rose from 0.0199 to 0.0206 (difference 0.0007; $-$0.0005 to 0.0019; Table~\ref{tab:primary}). The CBC model over-predicted risk on average (mean predicted probability 2.33\% vs weighted prevalence 2.06\%), most visibly in the highest-risk fifth (7.49\% predicted vs 5.49\% observed; Figure~\ref{fig:calibration}). At its original referral threshold, the CBC model reached 93.2\% weighted sensitivity and missed 5 of 132 positive results, compared with 85.4\% and 12 missed for the demographics-plus-BMI model, which referred fewer participants (49.8\% vs 55.4\%; Table~\ref{tab:primary}). Among the secondary classifiers evaluated in the primary cohort with the same predictors, random forest (AUROC 0.781), gradient boosting (0.801), AdaBoost alone (0.821), a radial-basis-function support vector machine (0.692), and Gaussian naive Bayes (0.681) did not exceed logistic regression (0.835). Adding CBC raised AUROC over the matching demographics-plus-BMI model in every family, from +0.015 for random forest to +0.124 for the support vector machine. A soft-voting ensemble of logistic regression and AdaBoost reached the highest AUROC (0.846), but the paired bootstrap interval for its advantage over logistic regression alone (-0.058 to 0.046) included zero, and at its threshold it missed 7 of 106 positive results compared with 2 for logistic regression. In a single cluster-held-out split reserved for this comparison (1,205 adults, 29 positive results), the ranking reversed: AUROC was 0.766 for logistic regression, 0.829 for AdaBoost, and 0.821 for the ensemble.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figure3.png}
+\caption{Calibration in the 2017--2018 transportability cycle: weighted observed fraction with diabetes-range HbA1c versus weighted predicted risk, by model. The dashed line is perfect calibration; points above it indicate under-prediction and points below it indicate over-prediction. The demographics-plus-BMI-plus-CBC model (green) over-predicted risk in the highest-risk group.}
+\label{fig:calibration}
+\end{figure}
+
+Lowering the HbA1c threshold to 5.7\%, consistent with the threshold used by Guo et al. \cite{ref9}, increased the number of positive results among the same 4,612 adults from 106 to 1,348. At this threshold the AUROC gain from adding CBC was 0.035, with a bootstrap 95\% interval of 0.023 to 0.045 that excluded zero; the CBC model's AUROC was 0.798. Within the fasting subsample (n = 2,375), adding CBC increased AUROC by 0.020 when fasting glucose defined the outcome (90 positive results) and by only 0.004 when HbA1c defined the outcome (60 positive results). Of 109 adults who met either glycemic criterion, 68 met only one, 19 met the HbA1c criterion alone and 49 met the fasting-glucose criterion alone.
+
+When demographics and BMI were retained in every model, adding the white-cell and platelet measures raised AUROC to 0.830 and adding the red-cell measures raised it to 0.823, both above the 0.815 demographics-plus-BMI baseline. Shuffling the grouped predictors in the full model reduced AUROC more when the white-cell and platelet group was permuted (0.048) than when the red-cell group was permuted (0.016); because permutation measures how much the fitted model relies on a block rather than the block's added value, these losses can exceed the 0.019 gain. Requiring observed BMI (+0.021) and restricting to ages 20--65 (+0.013) left the gain positive. Excluding participants with low hemoglobin gave a CBC gain of 0.015 across the full age range; combining this exclusion to adults aged 20 to 65 reversed the sign of the gain (-0.014), in a subgroup retaining only 55 positive results.  Overall, the gain was positive in seven of eight analyses (Figure~\ref{fig:sensitivity}). Descriptively, the CBC model's AUROC was similar in females (0.835) and males (0.831), lower at age 65 or older (0.747) than at 20--64 (0.855), and could not be estimated for three race and ethnicity groups with fewer than 10 positive results.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figure2_googledoc.png}
+\caption{Paired AUROC gain from adding the nine CBC measures to demographics and BMI in each analysis (number of positive results in parentheses); positive values favor the CBC model. Values are point estimates. The primary gain's 95\% interval spans about $\pm$0.04 (Table 1), so differences of this size between analyses are within sampling variability.}
+\label{fig:sensitivity}
+\end{figure*}
+
+\section{Discussion}
+Adding CBC to demographics and BMI produced a small increase in discrimination in the primary cohort (Table~\ref{tab:primary}), although the magnitude of that increase remains uncertain. The largest improvement in AUROC occurred before any blood counts entered the model, and the paired gain attributable to CBC was compatible with no gain or even a small loss in discrimination, since its 95\% bootstrap interval included zero.
+
+Whether this gain translates into a benefit for follow-up testing depends on how the two models are compared. At their own sensitivity-targeted thresholds the CBC model missed fewer positive results than the demographics-plus-BMI model while deferring a similar share of tests (Table~\ref{tab:primary}), but with 106 positive results a difference of two cases cannot separate the models. Once both models were compared at the same referral burden, that small advantage did not persist: weighted sensitivity was marginally lower with CBC, even though the unweighted number of missed cases remained slightly lower. The apparent benefit therefore depends on which basis of comparison is used.
+
+In the 2017-2018 transportability cycle, discrimination and probability accuracy moved in opposite directions (Table~\ref{tab:primary}): the AUROC gain from CBC was consistent in direction with the primary cohort, but its interval again included zero, and the Brier score rose rather than fell, indicating slightly greater average error in the predicted probabilities despite the higher AUROC. At the original thresholds, the CBC model missed 5 of 132 positive results compared with 12 for the demographics-plus-BMI model, while referring more participants, so it traded a higher testing burden for fewer missed cases rather than dominating on both. Which comparison matters depends on whether a clinic caps the number of tests or targets a sensitivity, and the simulated referrals cannot show what clinicians would actually order. For primary care clinicians, these results suggest that a CBC already on file should not by itself change who is offered HbA1c testing; age and BMI carry most of the usable information.
+
+Because these results rest on logistic regression, we also examined whether more flexible classifiers could distinguish adults with diabetes-range HbA1c more accurately using the same predictors. Neither the random forest nor AdaBoost alone improved on logistic regression, and the ensemble's modest advantage over logistic regression remained uncertain, with a bootstrap interval that included zero. A single cluster-held-out split reversed this ranking entirely, and with so few positive results these data do not establish which classifier performs best. Moreover, every classifier compared here had access to the CBC, so differences between them cannot be attributed to the blood counts themselves.
+
+The estimated value of the CBC also depends on how the outcome is defined. Comparison with Guo et al. \cite{ref9} is limited in part by their lower HbA1c threshold; applying their 5.7\% cutoff to the same adults produced a larger and more precise gain from CBC, and an AUROC of 0.798, close to the 0.791 Guo et al. reported in a different population and health-system setting \cite{ref9}, but lowering the threshold also changed who counted as positive. The analysis therefore provides stronger evidence for identifying elevated HbA1c across the combined prediabetes and diabetes ranges than for identifying diabetes-range HbA1c alone, and it does not determine whether CBC contributes more at one threshold than the other. The biological interpretation likewise depends on what an elevated HbA1c represents. If red-cell characteristics accounted for the entire CBC association through their influence on measured HbA1c \cite{ref8}, one would expect little gain when fasting glucose instead defined the outcome. The opposite pattern held: within the same fasting subsample, the CBC gain was larger for fasting glucose than for HbA1c (Figure~\ref{fig:sensitivity}), and most adults who met either glycemic criterion met only one. This discordance also qualifies comparisons with Liu et al. \cite{ref10}, whose broader case definition included adults who could meet a glucose criterion despite an HbA1c below 6.5\%.
+
+Models fitted to different subsets of the CBC offer a second way to examine that interpretation. Both the white-cell-and-platelet group and the red-cell group improved on demographics and BMI when added separately, and shuffling the grouped measurements in the full model reduced AUROC more for white cells and platelets than for red cells. This pattern is consistent with the reported association between leukocyte counts and diabetes \cite{ref6}, \cite{ref7}. Because white cells and platelets were analyzed together, the difference cannot be attributed to leukocytes alone or taken as evidence of an inflammatory mechanism. Excluding participants with low hemoglobin, which can alter measured HbA1c, left the gain intact overall but reversed it among adults aged 20--65, a subgroup with only 55 positive results, too few to distinguish a true age difference from sampling variability (Figure~\ref{fig:sensitivity}).
+
+Several limitations affect these findings. First, the nine CBC measures were selected from an initial set of 21 using the primary cohort. Because the same cohort was then used to estimate their benefit, the estimated gain is uncertain and may be optimistic. The 95\% interval may also understate this uncertainty, as it does not account for uncertainty within feature selection. Although the 2017--2018 participants were not used to fit or calibrate the models, performance in that cycle informed the decision to stay with these nine measures for further tests, so it was not a fully independent test. In addition, both cohorts included only adults with complete laboratory results, and the findings may not apply to those who were excluded if the health of individuals in that excluded cohort differed. Finally, several race and ethnicity groups had too few positive HbA1c results to assess whether the models performed similarly across those populations. More broadly, with 106 positive results and about 20 model parameters (roughly five events per parameter), estimates are prone to overfitting that L2 regularization only partly offsets; a larger cohort, such as pooled NHANES cycles, could address this.
+
+Additionally, NHANES measured CBC and HbA1c at the same examination and used a single HbA1c result to define the outcome. An individual could therefore qualify as positive here without meeting the criteria for a confirmed diagnosis \cite{ref3}. In contrast, for routine care a CBC may have been obtained months earlier or during an acute illness. The most useful next step is therefore to determine whether an earlier CBC identifies adults with diabetes who would be missed using demographics and BMI alone. In such a study, all participants should receive confirmatory glycemic testing as the reference standard, regardless of whether a model flags them, so that missed cases can be counted.
+
+
+\section{Conclusion}
+Across two NHANES cycles, adding nine routine complete blood count (CBC) measures to demographics and body mass index (BMI) produced small, directionally consistent estimated gains in discrimination for diabetes-range HbA1c among U.S. adults without a reported diabetes diagnosis. In the primary 2021--2023 cohort, incorporating CBC increased AUROC from 0.815 to 0.835, corresponding to a paired gain of 0.019 (95\% bootstrap interval, $-$0.034 to 0.062). A similar pattern was observed in the 2017--2018 transportability cohort, with an AUROC gain of 0.034 (95\% conditional interval, $-$0.003 to 0.070). However, both confidence intervals included zero, indicating that the magnitude and reliability of the additional predictive value remain uncertain.
+
+Importantly, improvements in discrimination did not consistently translate into better identification of diabetes-range results at comparable testing burdens. Although the CBC-inclusive model missed fewer positive results at sensitivity-targeted thresholds, its advantage did not persist when both models referred the same proportion of the population. At a fixed 50\% referral rate, weighted sensitivity was slightly lower with CBC (94.3\% versus 95.4\%). Furthermore, probability prediction error increased slightly in the 2017--2018 cohort, suggesting that improved discrimination does not necessarily correspond to improved probability accuracy.
+
+Several limitations restrict the interpretation and clinical applicability of these findings, including the relatively small number of positive outcomes, reliance on a single HbA1c measurement, the cross-sectional study design, and feature selection conducted before cross-validation. These factors may introduce optimistic performance estimates and limit generalizability. Nevertheless, the findings suggest that routinely available CBC measurements may contain additional information associated with diabetes-range HbA1c, although their incremental predictive value beyond demographics and BMI remains uncertain.
+
+Future research should evaluate whether CBC measurements obtained during routine clinical care provide meaningful additional information in larger, independently validated cohorts. Prospective studies incorporating earlier CBC measurements, confirmatory glycemic testing, and clinically relevant referral thresholds would help establish whether these associations translate into improved screening decisions. At present, these findings do not provide sufficient evidence to modify diabetes screening or referral practices based on the additional information from CBC measurements.
+
+
+\section*{Data and Code Availability}
+NHANES public-use data are freely available from CDC/NCHS (see References). Code, predictions, results and supplementary material are at https://github.com/hamidsaeed13/VORTEX-BMEN-600-Project, whose README gives reproduction steps. No restricted variables or identifiers are included.
+
+
+\section*{AI-Assisted Work}
+Claude (Anthropic) and ChatGPT (OpenAI) helped find and verify references, draft background text and edit the manuscript; AI coding agents (Claude Code, OpenAI Codex) and GitHub Copilot wrote and ran analysis scripts under team direction (see Methods). The team verified references against their DOIs and cited passages, re-ran scripts against the checks in docs/verification/, and confirmed every reported number against saved results.
+
+
+\section*{Author Contributions}
+Hamid Saeed managed the research team and guided the project's scientific direction, led dataset construction, model comparisons, feature reduction, and holdout analyses, maintained the repository, and wrote the Results. Jacob Kraft developed the CBC diagnostics, BMI-extension and permutation analyses, prepared the figures and tables, wrote the Abstract, Introduction and Discussion, and led full manuscript revision. Setayesh Afshar coordinated the project and prepared the presentation, contributed to data preprocessing and cohort refinement, expanded CBC-derived features, implemented survey-weighted cross-validation, and conducted permutation-importance and missing-data analyses. Emmanuella Osifo contributed the survey weighting and compiled the supplement, and Ahenkan Yeboah performed the VIF screening and wrote the Conclusion; both led the literature review and verified references. All authors approved the manuscript.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{ref1} J. A. Gwira, C. D. Fryar, and Q. Gu, ``Prevalence of total, diagnosed, and undiagnosed diabetes in adults: United States, August 2021--August 2023,'' National Center for Health Statistics, Hyattsville, MD, USA, NCHS Data Brief, no. 516, Nov. 2024.
+\bibitem{ref2} International Diabetes Federation, IDF Diabetes Atlas, 11th ed. Brussels, Belgium: International Diabetes Federation, 2025.
+\bibitem{ref3} American Diabetes Association Professional Practice Committee for Diabetes, ``2. Diagnosis and classification of diabetes: Standards of Care in Diabetes---2026,'' Diabetes Care, vol. 49, suppl. 1, 2026, doi: 10.2337/dc26-S002.
+\bibitem{ref4} U.S. Preventive Services Task Force, ``Screening for prediabetes and type 2 diabetes: US Preventive Services Task Force recommendation statement,'' JAMA, vol. 326, no. 8, pp. 736--743, 2021, doi: 10.1001/jama.2021.12531.
+\bibitem{ref5} S. Horton et al., ``The top 25 laboratory tests by volume and revenue in five different countries,'' Am. J. Clin. Pathol., vol. 151, no. 5, pp. 446--451, 2019, doi: 10.1093/ajcp/aqy165.
+\bibitem{ref6} E. Gkrania-Klotsas et al., ``Differential white blood cell count and type 2 diabetes: Systematic review and meta-analysis of cross-sectional and prospective studies,'' PLoS ONE, vol. 5, no. 10, Art. no. e13405, 2010, doi: 10.1371/journal.pone.0013405.
+\bibitem{ref7} C. Lorenzo, A. J. Hanley, and S. M. Haffner, ``Differential white cell count and incident type 2 diabetes: The Insulin Resistance Atherosclerosis Study,'' Diabetologia, vol. 57, no. 1, pp. 83--92, 2014, doi: 10.1007/s00125-013-3080-0.
+\bibitem{ref8} E. English, I. Idris, G. Smith, K. Dhatariya, E. S. Kilpatrick, and W. G. John, ``The effect of anaemia and abnormalities of erythrocyte indices on HbA1c analysis: A systematic review,'' Diabetologia, vol. 58, no. 7, pp. 1409--1421, 2015, doi: 10.1007/s00125-015-3599-3.
+\bibitem{ref9} X. Guo, N. Zhang, B. Li, X. Yu, J. Guo, and G. Dan, ``Using machine learning to identify individuals at elevated risk of diabetes from low-cost complete blood count data for opportunistic screening,'' Sci. Rep., vol. 16, Art. no. 29445, 2026, doi: 10.1038/s41598-026-59213-3.
+\bibitem{ref10} J. Liu, F. Ssewamala, R. An, and M. Ji, ``Use of automated machine learning to detect undiagnosed diabetes in US adults: Development and validation study,'' JMIR AI, vol. 4, Art. no. e68260, 2025, doi: 10.2196/68260.
+\bibitem{ref11} A. L. Terry, M. M. Chiappa, J. McAllister, D. A. Woodwell, and J. E. Graber, ``Plan and operations of the National Health and Nutrition Examination Survey, August 2021--August 2023,'' Vital Health Stat. 1, no. 66, May 2024, doi: 10.15620/cdc/151927.
+\bibitem{ref12} National Center for Health Statistics, ``Brief overview of sample design, nonresponse bias assessment, and analytic guidelines for NHANES August 2021--August 2023,'' Sep. 2024. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2021-2023}
+\bibitem{ref13} National Center for Health Statistics, ``Demographic variables and sample weights (DEMO\_J): NHANES 2017--2018 data documentation, codebook, and frequencies,'' Feb. 2020. Accessed: Dec. 2, 2026. [Online]. Available: \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm}
+\bibitem{ref14} National Center for Health Statistics, ``Demographic variables and sample weights (DEMO\_L): August 2021--August 2023 data documentation, codebook, and frequencies,'' Sep. 2024. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm}
+\bibitem{ref15} National Center for Health Statistics, ``Complete blood count with 5-part differential in whole blood (CBC\_L): August 2021--August 2023 data documentation, codebook, and frequencies,'' Sep. 2024. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/CBC_L.htm}
+\bibitem{ref16} National Center for Health Statistics, ``Glycohemoglobin (GHB\_L): August 2021--August 2023 data documentation, codebook, and frequencies,'' Sep. 2024. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/GHB_L.htm}
+\bibitem{ref17} National Center for Health Statistics, ``Plasma fasting glucose (GLU\_L): August 2021--August 2023 data documentation, codebook, and frequencies,'' Sep. 2024. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/GLU_L.htm}
+\bibitem{ref18} National Center for Health Statistics, ``Diabetes (DIQ\_L): August 2021--August 2023 data documentation, codebook, and frequencies,'' Sep. 2024. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm}
+\bibitem{ref19} National Center for Health Statistics, ``Body measures (BMX\_L): August 2021--August 2023 data documentation, codebook, and frequencies,'' Sep. 2024. Accessed: Dec. 2, 2026. [Online]. Available: \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BMX_L.htm}
+\bibitem{ref20} American Diabetes Association, ``Diabetes diagnosis.'' Accessed: Oct. 15, 2026. [Online]. Available: \url{https://diabetes.org/about-diabetes/diagnosis}
+\bibitem{ref21} NGSP, ``Factors that interfere with HbA1c test results,'' updated Jun. 23, 2026. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://ngsp.org/factors.asp}
+\bibitem{ref22} National Center for Health Statistics, ``Data user agreement,'' Sep. 17, 2024. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://www.cdc.gov/nchs/policy/data-user-agreement.html}
+\bibitem{ref23} Centers for Disease Control and Prevention, Research Data Center, ``National Health and Nutrition Examination Survey,'' Nov. 20, 2024. Accessed: Oct. 15, 2026. [Online]. Available: \url{https://www.cdc.gov/rdc/restricted-nchs-variables/nhanes.html}
+\end{thebibliography}
+\end{document}
